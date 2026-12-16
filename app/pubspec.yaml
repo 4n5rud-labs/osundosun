@@ -1,0 +1,59 @@
+name: osondoson
+description: "오손도손 가족 앱"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.4.3
+  flutter_svg: ^2.3.2
+  go_router: ^18.1.2
+  gal: ^2.3.3
+  image_picker: ^1.2.4
+  intl: ^0.20.3
+  share_plus: ^13.3.1
+  url_launcher: ^6.3.3
+  shared_preferences: ^2.5.6
+  dio: ^5.11.1
+  flutter_secure_storage: ^11.2.0
+  kakao_flutter_sdk_user: ^2.1.0
+  google_sign_in: ^7.2.0
+  firebase_core: ^5.1.0
+  firebase_messaging: ^17.0.1
+  health: ^13.3.2
+  package_info_plus: ^10.2.2
+  flutter_local_notifications: ^22.3.3
+  local_auth: ^3.0.2
+  open_filex: ^5.0.0
+  path_provider: ^2.1.6
+  flutter_image_compress: ^2.5.1
+  exif: ^3.3.0
+  workmanager: ^0.10.10
+  cached_network_image: ^4.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/
+    - assets/mascot/
+    - assets/social/
+  fonts:
+    - family: Pretendard
+      fonts:
+        - asset: assets/fonts/Pretendard-Regular.otf
+          weight: 400
+        - asset: assets/fonts/Pretendard-SemiBold.otf
+          weight: 600
+        - asset: assets/fonts/Pretendard-Bold.otf
+          weight: 700

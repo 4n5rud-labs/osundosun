@@ -1,0 +1,3 @@
+tags:
+  shots:
+    skip: "화면 PNG를 뜰 때만 돌린다. flutter test test/shots --update-goldens --run-skipped"
