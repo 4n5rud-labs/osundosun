@@ -1,0 +1,22 @@
+# systemd 서비스. VM에서: sudo cp osondoson.service /etc/systemd/system/ && sudo systemctl enable --now osondoson
+[Unit]
+Description=Osondoson API server
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=osondoson
+WorkingDirectory=/opt/osondoson
+# 키와 시크릿은 이 파일에만 둔다(chmod 600, git에 넣지 않음). 형식은 deploy/env.example.
+EnvironmentFile=/opt/osondoson/.env
+Environment=SPRING_PROFILES_ACTIVE=prod
+# JVM 메모리 옵션. 왜 이 값인지는 deploy/README.md 3장.
+Environment="JAVA_OPTS=-Xms128m -Xmx256m -XX:+UseSerialGC -Xss512k -XX:MaxMetaspaceSize=192m -XX:ReservedCodeCacheSize=64m -XX:TieredStopAtLevel=1 -XX:+ExitOnOutOfMemoryError"
+ExecStart=/bin/sh -c 'exec /usr/bin/java $JAVA_OPTS -jar /opt/osondoson/server.jar'
+# 메모리가 모자라 꺼지면(ExitOnOutOfMemoryError) 10초 뒤 다시 켠다.
+Restart=on-failure
+RestartSec=10
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target

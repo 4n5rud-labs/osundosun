@@ -1,0 +1,6 @@
+# /etc/caddy/Caddyfile. 도메인을 VM 외부 IP에 이은 뒤 sudo systemctl reload caddy.
+# Caddy가 Let's Encrypt 인증서를 알아서 받고 갱신한다.
+osondoson.togetherbros.uk {
+	encode gzip
+	reverse_proxy 127.0.0.1:8080
+}
