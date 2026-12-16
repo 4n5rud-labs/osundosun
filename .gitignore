@@ -1,0 +1,12 @@
+secrets/
+
+# 작업 도구가 만드는 임시 파일
+.omc/
+.claude-tmp/
+/since-*.diff
+
+# Gradle 빌드 리포트
+/app/android/build/
+
+# 로컬에서만 쓰는 화면 미리보기
+/app/test/zz_*
